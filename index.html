@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ЦТ: предлоги и collocations</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffcf33">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f3ef;--surf:#fff;--ink:#161616;--mut:#66655f;--line:#d6d4cc;--onink:#fff;--acc:#ffcf33;--onacc:#161616;--bad:#c2362b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--surf:#1d1d1d;--ink:#f0efe9;--mut:#a3a29b;--line:#3a3a3a;--onink:#141414;--acc:#ffcf33;--onacc:#141414;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--surf:#1d1d1d;--ink:#f0efe9;--mut:#a3a29b;--line:#3a3a3a;--onink:#141414;--acc:#ffcf33;--onacc:#141414;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+h2{font-size:15px;font-weight:600;margin:0 0 10px}
+.mut,.note{color:var(--mut);font-size:14px}
+.note{margin:6px 0 10px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:14px 0 20px}
+.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mut);font:inherit;padding:10px 4px;cursor:pointer}
+.tabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fc{border:1px solid var(--line);border-radius:8px;min-height:280px;padding:36px 20px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;position:relative}
+.fc .n{position:absolute;top:12px;left:14px;font-size:13px;color:var(--mut)}
+.fc .h{position:absolute;bottom:10px;font-size:13px;color:var(--mut)}
+.en{font-size:30px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.ru{font-size:20px;color:var(--mut);margin-top:12px;overflow-wrap:anywhere}
+.ru.big{font-size:30px;font-weight:600;color:var(--ink);margin:0}
+.row{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;background:none;color:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:11px;font:inherit;cursor:pointer}
+.btn.p{background:var(--ink);color:var(--onink)}
+.btn:disabled{opacity:.35;cursor:default}
+.blk{border-top:1px solid var(--line);padding:18px 0}
+.in,textarea,select{display:block;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font:inherit}
+select{width:auto}
+textarea{min-height:110px;resize:vertical}
+.msg{color:var(--ink);font-size:14px;margin:8px 0 0;min-height:1em}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+ul{list-style:none;margin:0 0 10px;padding:0}
+li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+li span{overflow-wrap:anywhere}
+li button{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+.mon h2{margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid b{font-size:12px;font-weight:400;color:var(--mut);text-align:center}
+.day{aspect-ratio:1;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;font:inherit;font-size:14px;cursor:pointer;padding:0}
+.day.off{visibility:hidden}
+.day.fut{color:var(--mut)}
+.day.miss{color:var(--bad);border-color:var(--bad)}
+.day.ok{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.day.now{outline:2px solid var(--ink);outline-offset:2px}
+.day:disabled{cursor:default}
+.empty{text-align:center;padding:36px 0}
+.eyebrow{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--mut);margin-bottom:10px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);background:var(--surf)}
+.stats div{padding:9px 10px;border-left:1.5px solid var(--ink);min-width:0}
+.stats div:first-child{border-left:0}
+.stats small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats b{display:block;font:600 24px/1.2 "IBM Plex Mono",ui-monospace,monospace}
+.stats em{display:block;font-style:normal;font-size:11px;color:var(--mut);min-height:1em}
+.tabs{border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 20px}
+.tabs button{margin:0;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);background:var(--surf)}
+.tabs button.on{background:var(--acc);color:var(--onacc);border-color:var(--ink);font-weight:600}
+.seg{display:flex;gap:4px;margin-bottom:10px}
+.seg i{flex:1;height:7px;background:var(--line)}
+.seg i:nth-child(3n){margin-right:6px}
+.seg i.on{background:var(--ink)}
+.seg i.cur{background:var(--acc);outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.fc{border:1.5px solid var(--ink);border-radius:10px;background:var(--surf);padding:0;min-height:320px;justify-content:space-between;align-items:stretch;overflow:hidden}
+.fc .ch{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--ink);font:500 12px/1.3 "IBM Plex Mono",ui-monospace,monospace;text-align:left}
+.fc .mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 18px}
+.fc .h{position:static;padding:0 14px 10px}
+.fc.s2{background:var(--acc);color:var(--onacc)}
+.fc.s2 .ru.big,.fc.s2 .en{color:var(--onacc)}
+.fc.s2 .ch{border-color:var(--onacc)}
+.fc.s2 .h{color:var(--onacc);opacity:.7}
+.btn{border-width:1.5px}
+.blk{border:1.5px solid var(--ink);background:var(--surf);border-radius:10px;padding:16px;margin-bottom:14px}
+.mon{border:1.5px solid var(--ink);background:var(--surf);border-radius:10px;padding:12px;margin-bottom:14px}
+.mon h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;font-size:17px}
+.mon h2 span{font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mut)}
+.day{border-radius:4px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.day.ok{background:var(--acc);border-color:var(--ink);color:var(--onacc);font-weight:600}
+.day.miss{color:var(--mut);border-style:dashed;border-color:var(--bad)}
+.day.now{outline:2px solid var(--ink);outline-offset:1px}
+.fc .ch{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:3px}
+.pn{font:700 16px/1.25 "IBM Plex Sans",system-ui,sans-serif}
+.pg{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:0 12px}
+.pg summary{display:flex;justify-content:space-between;gap:10px;padding:11px 0;list-style:none}
+.pg summary::-webkit-details-marker{display:none}
+.pg summary em{font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mut);font-style:normal;align-self:center}
+.pc{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.pc .in{flex:1 1 150px;margin:0}
+.pc .btn{flex:0 0 auto;padding:8px 12px;font-size:14px}
+.ex{font-size:15px;color:var(--mut);margin-top:14px;overflow-wrap:anywhere}
+.pr{border-top:1px solid var(--line);padding:10px 0}
+.pr .in{margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px}
+.seg i:nth-child(3n){margin-right:0}
+.seg i.ge{margin-right:6px}
+.gs{font-size:22px;line-height:2.1;text-align:center;overflow-wrap:anywhere}
+.gp{font:inherit;min-width:3ch;max-width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);text-align:center;padding:0 4px;margin:0 3px}
+.gok{border-bottom:2px solid var(--ink);font-weight:700;padding:0 4px}
+.gbad{border-bottom:2px solid var(--bad);color:var(--bad);text-decoration:line-through;padding:0 4px}
+.dbox{border-top:1.5px solid var(--ink);margin-top:12px;padding-top:12px}
+.dbox h3{margin:0 0 4px;font-size:16px}
+.day.sel{outline:2px solid var(--ink);outline-offset:1px}
+.tabs{grid-template-columns:repeat(4,1fr)}
+.tabs button{padding:10px 2px;font-size:14px}
+.gb{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);margin:0 3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="eyebrow">Подготовка к ЦТ по английскому</div>
+  <h1>Предлоги и collocations</h1>
+  <div class="stats" id="st"></div>
+  <div class="note" id="sy" style="margin:2px 0 0"></div>
+  <div class="tabs">
+    <button data-t="t" onclick="go('t')">Сегодня</button>
+    <button data-t="c" onclick="go('c')">Календарь</button>
+    <button data-t="k" onclick="go('k')">Задания</button>
+    <button data-t="l" onclick="go('l')">Список</button>
+  </div>
+  <div id="v"></div>
+</div>
+<script>
+const K='ct_cards_v1',CH=300;
+const blank=()=>({items:[],queue:[],plan:{},done:{},start:null,perDay:3,round:0,tasks:[]});
+let S=blank();
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+let db=null,base='',ready=false,sync='local',timer=0,busy=false,again=false,lastP='',lastC=[],lastT=[],msg='',tab='t',pos=0,lim=100,rst=false;
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+if(!S.start)S.start=key(today());
+function endDate(){const s=parseKey(S.start);let e=new Date(s.getFullYear(),5,1);if(e<s)e=new Date(s.getFullYear()+1,5,1);return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* Сохранение: локально сразу, в личное хранилище (db) с задержкой. Карточки лежат отдельными документами, прогресс отдельно. */
+function snap(){const cs=[];for(let i=0;i<S.items.length;i+=CH)cs.push(JSON.stringify({items:S.items.slice(i,i+CH)}));const ts=[];for(let i=0;i<S.tasks.length;i+=CH)ts.push(JSON.stringify({tasks:S.tasks.slice(i,i+CH)}));const {items,tasks,...rest}=S;rest.chunks=cs.length;rest.tchunks=ts.length;return{cs,ts,ps:JSON.stringify(rest)}}
+function save(){
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  if(db){sync='wait';clearTimeout(timer);timer=setTimeout(push,700)}
+  paint();
+}
+async function push(){
+  if(busy){again=true;return}
+  busy=true;
+  try{
+    const {cs,ts,ps}=snap();
+    for(let i=0;i<cs.length;i++)if(cs[i]!==lastC[i])await db.doc(base+'/cards'+i).set(JSON.parse(cs[i]));
+    for(let i=cs.length;i<lastC.length;i++)await db.doc(base+'/cards'+i).delete();
+    lastC=cs;
+    for(let i=0;i<ts.length;i++)if(ts[i]!==lastT[i])await db.doc(base+'/tasks'+i).set(JSON.parse(ts[i]));
+    for(let i=ts.length;i<lastT.length;i++)await db.doc(base+'/tasks'+i).delete();
+    lastT=ts;
+    if(ps!==lastP){await db.doc(base+'/progress').set(JSON.parse(ps));lastP=ps}
+    sync='ok';
+  }catch(e){sync='err'}
+  busy=false;paint();
+  if(again){again=false;push()}
+}
+function paint(){
+  const t={ok:'Прогресс и список сохранены в вашем личном хранилище',wait:'Сохраняю…',err:'Не удалось сохранить в хранилище, данные пока только в этом браузере',local:'Офлайн-версия: данные хранятся на этом телефоне. Время от времени сохраняйте копию данных в «Настройках».'}[ready?sync:'wait'];
+  const e=$('#sy');if(e)e.textContent=ready?t+(purged?`. Удалено повреждённых записей: ${purged}`:'')+(dupMsg?`. ${dupMsg}`:'')+(inMsg?`. ${inMsg}`:''):'Загружаю данные…';
+}
+async function initSync(){
+  try{
+    if(!(window.claude&&claude.use))throw 0;
+    const [d,u]=await Promise.race([Promise.all([claude.use('db'),claude.use('user')]),new Promise((_,j)=>setTimeout(j,8000))]);
+    const id=u?await u.id():null;
+    if(!d||!id)throw 0;
+    base='data/users/'+id;
+    const p=await d.doc(base+'/progress').get();
+    if(p.exists){
+      const P=JSON.parse(JSON.stringify(p.data()));let items=[];
+      for(let i=0;i<(P.chunks||0);i++){const c=await d.doc(base+'/cards'+i).get();if(c.exists)items=items.concat(JSON.parse(JSON.stringify(c.data().items||[])))}
+      let tasks=[];for(let i=0;i<(P.tchunks||0);i++){const c=await d.doc(base+'/tasks'+i).get();if(c.exists)tasks=tasks.concat(JSON.parse(JSON.stringify(c.data().tasks||[])))}
+      S=Object.assign(blank(),P,{items,tasks});delete S.chunks;delete S.tchunks;
+      if(!S.start)S.start=key(today());
+      const s=snap();lastP=s.ps;lastC=s.cs;lastT=s.ts;
+      try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+      db=d;sync='ok';
+    }else{
+      db=d;sync='wait';
+      if(S.items.length||Object.keys(S.done).length)save();else sync='ok';
+    }
+  }catch(e){db=null;sync='local'}
+  purge();dedupe();ready=true;render();checkInbox();autoTasks(false);
+}
+
+/* Удаление повреждённых записей (мусор из нетекстовых файлов) */
+let purged=0;
+function purge(){
+  const n=S.items.length;
+  S.items=S.items.filter(i=>ok({en:String(i.en||''),ru:String(i.ru||'')}));
+  const g=new Set(S.items.map(i=>i.id));
+  S.queue=S.queue.filter(x=>g.has(x));
+  for(const k in S.plan)S.plan[k]=S.plan[k].filter(x=>g.has(x));
+  purged=n-S.items.length;if(purged)save();
+}
+/* Точные повторы: совпадают фраза, перевод и пример (с учётом регистра, лишние пробелы не в счёт). Если значение или пример хоть чуть отличаются, обе карточки остаются. Сохраняется карточка из более крупного раздела */
+let dupMsg='';
+function dedupe(){
+  const by=new Map(),rm=[],cnt={};
+  S.items.forEach(i=>{const g=gname(i);cnt[g]=(cnt[g]||0)+1});
+  const w=t=>String(t||'').replace(/\s+/g,' ').trim();
+  S.items.forEach(it=>{
+    const k=it.en.replace(/\s+/g,' ').trim(),arr=by.get(k)||[];
+    const m=arr.find(o=>w(o.ru)===w(it.ru)&&w(o.x)===w(it.x));
+    if(!m){arr.push(it);by.set(k,arr);return}
+    const keep=(cnt[gname(it)]||0)>(cnt[gname(m)]||0)?it:m,drop=keep===it?m:it;
+    if((drop.w||0)>(keep.w||0))keep.w=drop.w;
+    if((drop.k||0)>(keep.k||0))keep.k=drop.k;
+    arr[arr.indexOf(m)]=keep;rm.push(drop);
+  });
+  if(rm.length){rmIds(rm.map(i=>i.id));dupMsg='Убраны точные повторы: '+rm.map(i=>i.en).join(', ');save()}
+  return rm;
+}
+function dedupeClick(){
+  const r=dedupe();render();
+  const e=$('#m3');if(e)e.textContent=r.length?'Убраны: '+r.map(i=>i.en).join(', '):'Точных повторов нет';
+}
+/* План дня: карточки берутся из случайной очереди, когда очередь кончается, начинается новый круг */
+function ensurePlan(){
+  const ids=S.items.map(i=>i.id);if(!ids.length)return;
+  const k=key(today()),old=JSON.stringify(S.plan[k]||[]);
+  const day=(S.plan[k]||[]).filter(i=>ids.includes(i));
+  const need=Math.min(S.perDay,ids.length);
+  let g=0;
+  while(day.length<need){
+    if(!S.queue.length){S.round++;let pool=S.items.filter(i=>(i.k||0)<3||S.round%2===0).map(i=>i.id);if(pool.length<need)pool=ids;S.queue=shuffle(pool.filter(i=>!day.includes(i))).concat(shuffle(pool.filter(i=>day.includes(i))));if(!S.queue.length)break}
+    const id=S.queue.shift();
+    if(!ids.includes(id))continue;
+    if(day.includes(id)){S.queue.push(id);if(++g>S.queue.length+5)break;continue}
+    day.push(id);
+  }
+  if(JSON.stringify(day)!==old){S.plan[k]=day;save()}
+}
+
+function go(t){if(t==='t'&&RV){RV='';pos=0;res={};ans={};retry=[]}tab=t;msg='';render()}
+function startReview(k){RV=k;pos=0;res={};ans={};retry=[];tab='t';msg='';render();window.scrollTo(0,0)}
+function render(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('#v').innerHTML=tab==='t'?vToday():tab==='c'?vCal():tab==='k'?vTasks():vList();
+  if(tab==='l'){drawList();drawPh()}
+  if(tab==='k')drawTph();
+  $('#st').innerHTML=stats();paint();
+  const gp=(tab==='t'||tab==='k')&&document.querySelector('.gp');if(gp)setTimeout(()=>gp.focus(),0);
+}
+function stats(){
+  const t=today(),e=endDate();let n=0,d=new Date(t);
+  if(!S.done[key(d)])d.setDate(d.getDate()-1);
+  while(S.done[key(d)]){n++;d.setDate(d.getDate()-1)}
+  const left=Math.max(0,Math.ceil((e-t)/864e5));
+  return [['Серия',n,'дн.'],['Отмечено',Object.keys(S.done).length,'дн.'],['До 1 июня',left,'дн.'],['Карточек',S.items.length,S.round?'круг '+S.round:'']].map(c=>`<div><small>${c[0]}</small><b>${c[1]}</b><em>${c[2]}</em></div>`).join('');
+}
+
+let res={},ans={},retry=[],RV='';
+const gapRe=/\[([^\]]*)\]/g;
+const hasGap=it=>/\[[^\]]+\]/.test(it.x||'');
+const nStage=it=>it.x?4:3;
+const nz=t=>String(t).toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').replace(/[.,!?;:]+$/,'').trim();
+const needsAct=(it,st)=>hasGap(it)?st===3:st===2;
+/* Шаги дня: у каждого слова 3 карточки, а если есть пример, то 4-я с предложением */
+function stepsOf(){
+  const dk0=RV||key(today());
+  const day=(S.plan[dk0]||[]).map(id=>S.items.find(i=>i.id===id)).filter(Boolean),st=[];
+  day.forEach(it=>{for(let q=0;q<3;q++)st.push([it,q,q===2])});
+  /* предложения идут отдельными карточками после всех слов дня, в другом порядке, чем слова */
+  const hs=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return h},dk=dk0;
+  day.filter(i=>i.x).sort((a,b)=>hs(a.id+dk)-hs(b.id+dk)).forEach(it=>st.push([it,3,true]));
+  retry.forEach(([id,r])=>{const it=S.items.find(i=>i.id===id);if(it&&hasGap(it))st.push([it,3,true,r])});
+  return{day,st};
+}
+function gapHtml(it,a){
+  const parts=it.x.split(gapRe);let o='<div class="gs">';
+  parts.forEach((t,i)=>{
+    if(i%2===0){o+=esc(t);return}
+    const g=(i-1)/2;
+    o+=a?`<span class="${a.v[g]?'gok':'gbad'}">${esc(a.u[g]||'…')}</span>`:`<input class="gp" size="${Math.max(3,t.length+1)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Пропуск ${g+1}" onkeydown="if(event.key==='Enter'){event.preventDefault();checkGap(0)}">`;
+  });
+  o+='</div>';
+  if(a){
+    const m=a.ok?(a.r?'Верно, теперь запомнится':'Верно'):'Правильный ответ: '+a.sol.map(esc).join(', ')+'. '+(!a.r?'Засчитано как «не знал»: карточка повторится в конце дня, а слово вернётся через 2–3 дня.':a.more?'Карточка повторится ещё раз в конце дня.':'Слово вернётся через 2–3 дня.');
+    o+=`<div class="ru" style="font-size:16px">${m}</div><div class="ex">${esc(it.x.replace(gapRe,'$1'))}</div>`;
+  }
+  return o;
+}
+function vToday(){
+  const h=vToday0();
+  if(!RV)return h;
+  const d=parseKey(RV);
+  return `<div class="row" style="margin:0 0 12px;align-items:center"><span class="note" style="flex:1;margin:0">Повтор дня: ${d.getDate()} ${MG[d.getMonth()]}. Оценки здесь тренировочные и не меняют очередь повторов.</span><button class="btn" style="flex:0 0 auto" onclick="go('t')">К сегодняшним</button></div>`+h;
+}
+function vToday0(){
+  if(!ready)return `<p class="empty mut">Загружаю…</p>`;
+  if(!RV)ensurePlan();
+  const k=RV||key(today()),{day,st:steps}=stepsOf();
+  if(!day.length)return `<div class="empty"><p class="mut">Пока нет карточек.</p><button class="btn p" style="width:100%" onclick="go('l')">Добавить во вкладке «Список»</button></div>`;
+  const total=steps.length;if(pos>total)pos=total;if(pos<0)pos=0;
+  let seg='';steps.forEach((x,i)=>{seg+=`<i class="${i===pos?'cur':i<pos?'on':''}${x[2]?' ge':''}"></i>`});
+  const done=!!S.done[k];
+  if(pos===total){
+    const r=day.filter(i=>i.id in res),a=r.filter(i=>res[i.id]).length,hard=r.filter(i=>!res[i.id]);
+    return `<div class="seg">${seg}</div><div class="fc s0" style="cursor:default"><div class="ch"><b class="pn">Готово на сегодня</b><span>Слов: ${day.length}</span></div><div class="mid"><div class="en">${r.length?`Знал ${a} из ${r.length}`:'Все карточки пройдены'}</div>${hard.length?`<div class="ru">Вернутся раньше: ${hard.map(i=>esc(i.en)).join(', ')}</div>`:''}</div></div>
+  <div class="row"><button class="btn" onclick="pos=0;res={};ans={};retry=[];render()">Пройти ещё раз</button>${RV?`<button class="btn p" onclick="go('t')">К сегодняшним</button>`:`<button class="btn p" onclick="tog('${k}')">${done?'Отмечено, снять':'Выучил, отметить день'}</button>`}</div>`;
+  }
+  const [it,st,,rt]=steps[pos],gap=hasGap(it),act=needsAct(it,st),a=ans[it.id+'#'+(rt||0)];
+  const lab=['Запомните','Вспомните перевод','Вспомните по-английски',gap?(rt?'Повторите: впишите пропущенное слово':'Впишите пропущенное слово'):'Запомните предложение'][st];
+  let body;
+  if(st===0)body=`<div class="en">${esc(it.en)}</div>${it.ru?`<div class="ru">${esc(it.ru)}</div>`:''}`;
+  else if(st===1)body=`<div class="en">${esc(it.en)}</div>`;
+  else if(st===2)body=it.ru?`<div class="ru big">${esc(it.ru)}</div>`:`<div class="en">${esc(it.en)}</div><div class="ru" style="font-size:15px">Перевод не добавлен</div>`;
+  else body=gap?gapHtml(it,a):`<div class="en" style="font-size:24px">${esc(it.x)}</div>`;
+  const hint=act?(gap?(a?'Нажмите «Дальше»':'Впишите слово и нажмите «Проверить»'):'Оцените: знали ли вы ответ'):'Нажмите, чтобы продолжить';
+  const sl=steps.filter(x=>x[1]===3&&!x[3]);
+  const hd=st<3?`Слово ${day.indexOf(it)+1} из ${day.length}, шаг ${st+1}/3`:rt?'Повтор предложения':`Предложение ${sl.findIndex(x=>x[0]===it)+1} из ${sl.length}`;
+  let btns;
+  if(gap&&st===3)btns=a?`<button class="btn p" onclick="nav(1)">Дальше</button>`:`<button class="btn" onclick="checkGap(1)">Не знаю</button><button class="btn p" onclick="checkGap(0)">Проверить</button>`;
+  else if(act)btns=`<button class="btn" onclick="rate(0)">Не знал</button><button class="btn p" onclick="rate(1)">Знал</button>`;
+  else btns=`<button class="btn p" onclick="nav(1)">Дальше</button>`;
+  return `<div class="seg">${seg}</div><div class="fc s${st}" ${act||(gap&&st===3)?'style="cursor:default"':'onclick="nav(1)"'} role="group"><div class="ch"><b class="pn">${esc(gname(it))}</b><span>${hd}: ${lab}</span></div><div class="mid">${body}</div><span class="h">${hint}</span></div>
+  <div class="row"><button class="btn" style="flex:.6" onclick="nav(-1)" ${pos===0?'disabled':''}>Назад</button>${btns}</div>`;
+}
+function nav(d){
+  if(d>0){const c=stepsOf().st[pos];if(c&&needsAct(c[0],c[1])&&!(hasGap(c[0])&&ans[c[0].id+'#'+(c[3]||0)]))return}
+  pos+=d;render();
+}
+/* Оценка слова: «не знал» возвращает его в очередь через 2–3 дня, три «знал» подряд делают слово выученным (оно реже попадает в новые круги) */
+function applyRate(it,ok){
+  res[it.id]=ok?1:0;
+  if(RV)return;
+  const dk=key(today());S.hist=S.hist||{};(S.hist[dk]=S.hist[dk]||{})[it.id]=ok?1:0;
+  if(ok)it.k=(it.k||0)+1;
+  else{
+    it.k=0;it.w=(it.w||0)+1;
+    S.queue=S.queue.filter(x=>x!==it.id);
+    S.queue.splice(Math.min(S.queue.length,S.perDay*2+Math.floor(Math.random()*S.perDay)),0,it.id);
+  }
+  save();
+}
+function rate(ok){const c=stepsOf().st[pos];if(!c)return;applyRate(c[0],ok);pos++;render()}
+/* Проверка вписанного слова: ответ засчитывается как «знал» или «не знал» */
+function checkGap(give){
+  const c=stepsOf().st[pos];if(!c)return;const it=c[0],r=c[3]||0;
+  const sol=[];it.x.replace(gapRe,(m,w)=>{sol.push(w);return m});
+  const u=[...document.querySelectorAll('.gp')].map(e=>e.value.trim());
+  const v=sol.map((w,i)=>!give&&w.split('/').some(o=>nz(o)===nz(u[i]||''))),ok=v.every(Boolean);
+  const more=!ok&&r<2;
+  ans[it.id+'#'+r]={u,v,ok,sol,r,more};
+  if(more)retry.push([it.id,r+1]);
+  if(r===0)applyRate(it,ok);
+  render();
+}
+document.addEventListener('keydown',e=>{if(tab!=='t'||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nav(1)}if(e.key==='ArrowLeft')nav(-1)});
+function tog(k){if(S.done[k])delete S.done[k];else S.done[k]=1;save();render()}
+
+let selDay='';
+const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function selD(k){
+  selDay=selDay===k?'':k;render();
+  setTimeout(()=>{const e=document.querySelector('.dbox');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})},60);
+}
+/* Слова выбранного дня: берутся из сохранённого плана дня, оценки из журнала */
+function dayBox(k){
+  const d=parseKey(k),h=(S.hist||{})[k]||{},done=!!S.done[k];
+  const its=(S.plan[k]||[]).map(id=>S.items.find(i=>i.id===id)).filter(Boolean);
+  const rows=its.map(i=>`<li><span><b>${esc(i.en)}</b>${i.ru?', '+esc(i.ru):''}<br><span class="mut">${esc(gname(i))}${i.id in h?(h[i.id]?', знал':', не знал'):''}</span>${i.x?`<br><span class="mut">${esc(i.x.replace(gapRe,'$1'))}</span>`:''}</span></li>`).join('');
+  return `<div class="dbox"><h3>${d.getDate()} ${MG[d.getMonth()]}${k===key(today())?', сегодня':''}</h3>
+  <p class="note" style="margin:0 0 8px">${done?'День отмечен выученным.':'День не отмечен.'}${its.length?` Слов в этот день: ${its.length}.`:''}</p>
+  <button class="btn" style="width:100%;margin-bottom:8px" onclick="tog('${k}')">${done?'Снять отметку':'Отметить день выученным'}</button>
+  ${its.length&&k!==key(today())?`<button class="btn p" style="width:100%;margin-bottom:8px" onclick="startReview('${k}')">Пройти карточки этого дня</button>`:''}
+  ${its.length?`<ul>${rows}</ul>`:'<p class="mut">В этот день карточек не было: приложение не открывали или список был пуст.</p>'}</div>`;
+}
+function vCal(){
+  const s=parseKey(S.start),e=endDate(),t=today();
+  let h=`<p class="note">Нажмите на день, чтобы посмотреть его слова и отметить день выученным. Красным выделены пропущенные дни.</p>`;
+  let cur=new Date(s.getFullYear(),s.getMonth(),1);
+  while(cur<=e){
+    const y=cur.getFullYear(),m=cur.getMonth(),dim=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
+    h+=`<div class="mon"><h2>${MN[m]} ${y}<span>${Object.keys(S.done).filter(k=>k.startsWith(y+'-'+pad(m+1)+'-')).length} из ${dim}</span></h2><div class="grid">`+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<b>${d}</b>`).join('')+'<i></i>'.repeat(off);
+    for(let d=1;d<=dim;d++){
+      const dt=new Date(y,m,d),k=key(dt),inr=dt>=s&&dt<=e,c=['day'];
+      if(!inr)c.push('off');else{if(S.done[k])c.push('ok');else if(dt<t)c.push('miss');if(+dt===+t)c.push('now');if(dt>t)c.push('fut');if(k===selDay)c.push('sel')}
+      h+=`<button class="${c.join(' ')}" ${inr&&dt<=t?`onclick="selD('${k}')"`:'disabled'}>${d}</button>`;
+    }
+    h+='</div>'+(selDay&&selDay.slice(0,7)===y+'-'+pad(m+1)?dayBox(selDay):'')+'</div>';cur=new Date(y,m+1,1);
+  }
+  return h;
+}
+
+/* Разбор текста: «en | ru», табуляция, «;», « - », либо без разделителя (делим по первой русской букве) */
+const ok=x=>!!x.en&&x.en.length<=160&&x.ru.length<=300&&/[A-Za-z]/.test(x.en)&&!/[^A-Za-z0-9 '’\-–\/().,!?…&+]/.test(x.en)&&!/[\uFFFD\u0000-\u0008\u000E-\u001F{}<>]/.test(x.ru);
+let skip=0;
+const cl=s=>s.replace(/^[\s"'«“]+|[\s"'»”,;:|\-–—]+$/g,'');
+function parse(t,dg){
+  let cur=dg||'';const out=[];
+  t.replace(/\u00a0/g,' ').replace(/^\uFEFF/,'').split(/\r?\n/).forEach(raw=>{
+    const l=raw.trim();if(!l)return;
+    if(l[0]==='#'){cur=cl(l.replace(/^#+/,'')).slice(0,60);return}
+    const sep=/[|\t]/.test(l)?/\s*[|\t]\s*/:(l.split(';').length===3?/\s*;\s*/:null);
+    const p=sep?l.split(sep):[l];let m,g='',ex='';
+    if(p.length>=3){m=[0,p[0],p[1]];g=cl(p[2]).slice(0,60);ex=(p[3]||'').replace(/[\uFFFD\u0000-\u0008\u000E-\u001F{}<>]/g,'').trim().slice(0,300)}
+    else m=l.match(/^(.*?)\s*(?:\||\t|;| — | – | - )\s*(.+)$/)||l.match(/^([^а-яё]*?)[\s,:\-–—]*([а-яё].*)$/i);
+    const x=m&&cl(m[1])?{en:cl(m[1]),ru:cl(m[2]),g:g||cur,x:ex}:{en:cl(l),ru:'',g:cur,x:''};
+    if(ok(x))out.push(x);else skip++;
+  });
+  return out;
+}
+const gname=i=>i.g||'Без раздела';
+const curG=()=>((($('#gr')||{}).value)||'').trim().slice(0,60);
+function addText(text){
+  if(!ready){msg='Идёт загрузка данных, попробуйте через секунду';render();return}
+  const dg=curG();if($('#gr'))S.lastG=dg;
+  skip=0;const rows=parse(text,dg);
+  const idx=new Map(),free=new Map();
+  S.items.forEach(i=>{idx.set(norm(i.en)+'|'+norm(i.g||''),i);if(!i.g)free.set(norm(i.en),i)});
+  const ids=[];let dup=0,upd=0;
+  rows.forEach(r=>{
+    const k=norm(r.en)+'|'+norm(r.g);
+    if(idx.has(k)){const e=idx.get(k);if(r.x&&!e.x)e.x=r.x;dup++;return}
+    const f=r.g&&free.get(norm(r.en));
+    if(f){f.g=r.g;if(!f.ru&&r.ru)f.ru=r.ru;if(r.x&&!f.x)f.x=r.x;free.delete(norm(r.en));idx.set(k,f);upd++;return}
+    const id=Math.random().toString(36).slice(2,8)+ids.length.toString(36);
+    const o={id,en:r.en,ru:r.ru};if(r.g)o.g=r.g;if(r.x)o.x=r.x;
+    S.items.push(o);idx.set(k,o);ids.push(id);
+  });
+  if(ids.length)S.queue=shuffle(S.queue.concat(ids));
+  const p=[];
+  if(ids.length)p.push(`добавлено: ${ids.length}`);
+  if(upd)p.push(`раздел назначен уже имевшимся фразам: ${upd}`);
+  if(dup)p.push(`уже были в списке: ${dup}`);
+  if(skip)p.push(`пропущено некорректных строк: ${skip}`);
+  msg=p.length?p.join(', '):'Не нашёл подходящих фраз';
+  msg=msg[0].toUpperCase()+msg.slice(1);
+  save();render();return ids.length;
+}
+function addOne(){
+  let en=$('#en').value.trim(),ru=$('#ru').value.trim();const x=$('#xs').value.trim();
+  if(!en){msg='Введите фразу';render();return}
+  if(!ru){const mm=en.match(/^([^а-яё]*?)[\s,:\-–—]*([а-яё].*)$/i);if(mm&&mm[1]){en=mm[1];ru=mm[2]}}
+  addText(x?[en,ru,'',x].join(' | '):ru?en+' | '+ru:en);
+  const f=$('#en');if(f)f.focus();
+}
+async function loadFiles(inp){
+  let all='';const bad=[],dg=curG();
+  for(const f of [...inp.files]){
+    try{
+      if(!/\.(txt|csv|tsv|xlsx?)$/i.test(f.name))throw 0;
+      const buf=await f.arrayBuffer();
+      const u=new Uint8Array(buf.slice(0,4));
+      const hd='# '+(dg||f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' '))+'\n';
+      if(/\.xlsx?$/i.test(f.name)){
+        if(!window.XLSX)throw 0;
+        const wb=XLSX.read(buf,{type:'array'});
+        all+=hd;
+        wb.SheetNames.forEach(n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}).forEach(r=>{
+          const c=r.map(x=>String(x).trim()).filter(Boolean);
+          if(c.length)all+=c.slice(0,3).join(' | ')+'\n';
+        }));
+      }else{
+        if((u[0]===0xff&&u[1]===0xd8)||u[0]===0x89||(u[0]===0x50&&u[1]===0x4b)||(u[0]===0x25&&u[1]===0x50)||new Uint8Array(buf.slice(0,4000)).includes(0))throw 0;
+        let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1251').decode(buf)}
+        if((t.match(/[\uFFFD\u0000-\u0008\u000E-\u001F]/g)||[]).length>t.length*0.01)throw 0;
+        all+=hd+t+'\n';
+      }
+    }catch(e){bad.push(f.name)}
+  }
+  inp.value='';
+  addText(all);
+  if(bad.length){msg+=' Не принят файл: '+bad.join(', ')+' (подходят только текстовые .txt, .csv и таблицы .xlsx, не фото)';render()}
+}
+function rmIds(ids){
+  const s=new Set(ids);
+  S.items=S.items.filter(i=>!s.has(i.id));S.queue=S.queue.filter(i=>!s.has(i));
+  for(const k in S.plan)S.plan[k]=S.plan[k].filter(i=>!s.has(i));
+}
+function del(id){rmIds([id]);save();drawList();$('#st').innerHTML=stats()}
+
+/* Список по разделам: содержимое рисуется только у открытых разделов */
+let PN=[],openG=new Set(),limG={},delG='';
+function tg(el,i){
+  const g=PN[i];if(g===undefined||el.open===openG.has(g))return;
+  el.open?openG.add(g):openG.delete(g);drawList();
+}
+function renG(i){
+  const o=PN[i],n=(($('#rn'+i)||{}).value||'').trim().slice(0,60);
+  if(!n||n===o)return;
+  S.items.forEach(it=>{if(gname(it)===o){if(n==='Без раздела')delete it.g;else it.g=n}});
+  if(openG.has(o)){openG.delete(o);openG.add(n)}
+  save();drawList();
+}
+function delGp(i){
+  const g=PN[i];
+  if(delG!==g){delG=g;drawList();return}
+  delG='';rmIds(S.items.filter(it=>gname(it)===g).map(it=>it.id));openG.delete(g);
+  save();drawList();$('#st').innerHTML=stats();
+}
+function drawList(){
+  if(!$('#items'))return;
+  const q=norm(($('#q')||{value:''}).value),gs={};
+  S.items.forEach(i=>{const g=gname(i);if(q&&!(norm(i.en).includes(q)||norm(i.ru).includes(q)||norm(g).includes(q)))return;(gs[g]=gs[g]||[]).push(i)});
+  PN=Object.keys(gs).sort((a,b)=>a.localeCompare(b,'ru'));
+  let n=0;
+  $('#items').innerHTML=PN.map((g,i)=>{
+    const a=gs[g],open=!!q||openG.has(g),lm=limG[g]||100;n+=a.length;
+    const body=open?`<div class="pc"><input class="in" id="rn${i}" value="${esc(g)}" aria-label="Название раздела"><button class="btn" onclick="renG(${i})">Переименовать</button><button class="btn" onclick="delGp(${i})">${delG===g?'Нажмите ещё раз':'Удалить раздел'}</button></div><ul>${a.slice().reverse().slice(0,lm).map(it=>`<li><span><b>${esc(it.en)}</b>${it.ru?', '+esc(it.ru):' (без перевода)'}${it.w?`<span class="mut"> (не знал ×${it.w})</span>`:''}${it.x?`<br><span class="mut">${esc(it.x)}</span>`:''}</span><button aria-label="Удалить" onclick="del('${it.id}')">×</button></li>`).join('')}</ul>${a.length>lm?`<button class="btn" style="width:100%;margin-bottom:10px" onclick="limG[PN[${i}]]=${lm+100};drawList()">Показать ещё</button>`:''}`:'';
+    return `<details class="pg" ${open?'open':''} ontoggle="tg(this,${i})"><summary><span>${esc(g)}</span><em>${a.length}</em></summary>${body}</details>`;
+  }).join('')||'<p class="mut">Ничего нет</p>';
+  $('#cnt').textContent=n===S.items.length?S.items.length:n+' из '+S.items.length;
+}
+function setPer(v){S.perDay=+v;save();render()}
+function resetProg(){
+  if(!rst){rst=true;render();return}
+  rst=false;S.done={};S.plan={};S.round=0;S.start=key(today());S.queue=shuffle(S.items.map(i=>i.id));pos=0;msg='Прогресс сброшен, список остался';save();render();
+}
+function exp(){$('#bk').value=JSON.stringify(S);$('#bk').select()}
+function restore(o){if(!o||!Array.isArray(o.items))throw 0;S=Object.assign(blank(),o);purge();save();msg='Копия восстановлена';render()}
+function imp(){try{restore(JSON.parse($('#bk').value))}catch(e){$('#m2').textContent='Не удалось прочитать копию'}}
+function cpy(){
+  const t=JSON.stringify(S),e=$('#bk');e.value=t;e.select();let okc=false;
+  try{okc=document.execCommand('copy')}catch(_){}
+  $('#m2').textContent=okc?'Скопировано':'Текст выделен: скопируйте его вручную';
+}
+function dl(){
+  const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='ct-copy-'+key(today())+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);$('#m2').textContent='Файл сохранён, ищите его в «Загрузках»';
+}
+async function upFile(inp){const f=inp.files[0];inp.value='';if(!f)return;try{restore(JSON.parse(await f.text()))}catch(e){$('#m2').textContent='Не удалось прочитать файл копии'}}
+function vList(){
+  const opts=[1,2,3,4,5,6,8,10,12,15,20,25,30].map(n=>`<option ${n===S.perDay?'selected':''}>${n}</option>`).join('');
+  const N=S.items.length,L=Math.max(1,Math.ceil((endDate()-today())/864e5)+1),M=Math.max(1,Math.ceil(N*5/L));
+  const hint=N?`Сейчас фраз: ${N}, дней до 1 июня: ${L}. Чтобы каждая фраза встретилась примерно 5 раз, нужно около ${M} в день.${M>S.perDay?` Сейчас стоит ${S.perDay}, повторов будет меньше.`:' Ваша настройка этому соответствует.'}`:'';
+  const gl=[...new Set(S.items.map(gname))].filter(g=>g!=='Без раздела').sort((a,b)=>a.localeCompare(b,'ru'));
+  return `<form class="blk" onsubmit="addOne();return false"><h2>Добавить фразу</h2>
+  <input class="in" id="gr" list="gl" value="${esc(S.lastG||'')}" placeholder="Раздел, например: Preposition pack" autocomplete="off"><datalist id="gl">${gl.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+  <input class="in" id="en" placeholder="Фраза или предлог, например: depend on" autocomplete="off" autocapitalize="off">
+  <input class="in" id="ru" placeholder="Перевод, например: зависеть от" autocomplete="off">
+  <input class="in" id="xs" placeholder="Пример по желанию, ответ в скобках: He depends [on] his parents." autocomplete="off">
+  <button class="btn p" type="submit" style="width:100%">Добавить</button><p class="msg">${esc(msg)}</p>
+  <p class="note">Раздел запоминается для следующих фраз. Можно написать всё в первое поле: «depend on зависеть от» разделится само. Пример вида «He depends [on] his parents.» станет отдельной карточкой, где слово из скобок нужно вписать самому.</p></form>
+  <div class="blk"><h2>Добавить по фото</h2><div id="phb"></div></div>
+  <details class="blk"><summary>Добавить списком или файлом</summary>
+  <p class="note">Одна фраза в строке: «depend on | зависеть от». Раздел берётся из поля выше. Внутри списка строка «# Название» начинает новый раздел, а третий столбец «en | ru | раздел» задаёт раздел для строки, четвёртый столбец «пример» добавляет предложение с ответом в скобках. Если раздел нигде не указан, для файла им станет имя файла.</p>
+  <textarea id="ta" placeholder="# Preposition pack&#10;be afraid of | бояться&#10;# Articles&#10;the same | тот же самый"></textarea>
+  <button class="btn" style="width:100%;margin-bottom:10px" onclick="addText($('#ta').value)">Добавить список</button>
+  <p class="note">Файлы: только .txt и .csv (не фото и не PDF), можно выбрать сразу несколько.</p>
+  <input type="file" multiple accept=".txt,.csv,.tsv,.xlsx,.xls,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" onchange="loadFiles(this)"></details>
+  <div class="blk"><h2>Разделы и фразы (<span id="cnt"></span>)</h2>
+  <input class="in" id="q" placeholder="Поиск по фразам и разделам" oninput="limG={};drawList()">
+  <div id="items"></div></div>
+  <div class="blk"><h2>Настройки</h2>
+  <p style="margin:0 0 6px">Фраз в день: <select onchange="setPer(this.value)">${opts}</select></p>
+  <p class="note">${hint}</p>
+  <p class="note">На каждый день фразы берутся из всех разделов вперемешку, над карточкой написан её раздел. Прогресс хранится отдельно от списка, сброс не удаляет фразы.</p>
+  <button class="btn" style="width:100%" onclick="resetProg()">${rst?'Нажмите ещё раз, чтобы сбросить прогресс':'Сбросить прогресс'}</button>
+  <button class="btn" style="width:100%;margin-top:8px" onclick="dedupeClick()">Убрать точные повторы</button><p class="msg" id="m3"></p>
+  <details style="margin-top:14px"><summary>Копия данных и перенос между версиями</summary>
+  <p class="note">Чтобы перенести данные: в одной версии нажмите «Скопировать», в другой вставьте текст в поле и нажмите «Восстановить из текста». В офлайн-версии копию можно ещё скачать файлом и загрузить обратно.</p>
+  <textarea id="bk" style="min-height:70px"></textarea>
+  <div class="row" style="margin-top:0"><button class="btn" onclick="exp()">Показать копию</button><button class="btn" onclick="cpy()">Скопировать</button></div>
+  <div class="row"><button class="btn" onclick="imp()">Восстановить из текста</button>${window.claude?'':'<button class="btn" onclick="dl()">Скачать файл</button>'}</div>
+  <p class="note" style="margin:10px 0 4px">Или загрузите файл копии:</p><input type="file" accept=".json,application/json,text/plain" onchange="upFile(this)"><p class="msg" id="m2"></p></details></div>`;
+}
+/* Добавление по фото: приложение просит Claude распознать фразы, пользователь проверяет и добавляет */
+let SMP=null,LIM=null,ph={st:'idle',rows:[],err:'',ctl:null};
+const PROMPT=`Это фото страницы из учебника или конспекта по английскому языку для подготовки к ЦТ. Найди на ней то, что стоит выучить: сочетания с предлогами (depend on), collocations, фразовые глаголы, примеры на артикли, полезные предложения. Верни ТОЛЬКО JSON-массив объектов вида {"en":"","ru":"","g":"","x":""}.
+en: короткая английская фраза (до 8 слов), только латиницей, цифрами, пробелами и знаками ' - / ( ) . , ! ?. Если на фото готовое предложение для заучивания, можно целое предложение.
+ru: краткий русский перевод. Если перевода на фото нет, переведи сам.
+g: название раздела по заголовку страницы (например "Prepositions", "Articles", "Collocations"). Если заголовка нет, пустая строка.
+x: пример предложения на английском, где нужное слово или предлог стоит в квадратных скобках, например "He depends [on] his parents.". Если примера нет, пустая строка. Если на фото упражнение с пропусками, подставь правильный ответ в скобки.
+Не выдумывай то, чего нет на фото, нечитаемое пропускай, фразы не повторяй.`;
+async function initPhoto(){
+  try{if(!(window.claude&&claude.use))return;SMP=await claude.use('sample');if(SMP){LIM=await SMP.limits();if(!(LIM&&LIM.images))SMP=null}}catch(e){SMP=null}
+  drawPh();drawTph();autoTasks(false);
+}
+async function shrink(f){
+  const bmp=await createImageBitmap(f),k=Math.min(1,1800/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+}
+async function photo(inp){
+  const files=[...inp.files];inp.value='';if(!files.length||!SMP)return;
+  const mx=(LIM.images&&LIM.images.maxCount)||3;
+  ph={st:'busy',rows:[],err:'',ctl:new AbortController()};drawPh();
+  try{
+    const imgs=[];for(const f of files.slice(0,mx))imgs.push(await shrink(f));
+    const data=await SMP.json(PROMPT,{images:imgs,modelTier:'default',cache:false,signal:ph.ctl.signal});
+    const arr=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+    const t=(v,n)=>String(v==null?'':v).trim().slice(0,n);
+    const rows=arr.map(r=>({en:t(r&&r.en,160),ru:t(r&&r.ru,300),g:t(r&&r.g,60),x:t(r&&r.x,300),on:true})).filter(r=>r.en);
+    ph=rows.length?{st:'ready',rows,err:files.length>mx?`Обработаны только первые ${mx} фото`:''}:{st:'err',rows:[],err:'Не нашёл на фото подходящих фраз. Попробуйте снять ближе и при хорошем свете.'};
+  }catch(e){
+    const c=e&&e.code;
+    ph={st:'err',rows:[],err:c==='cancelled'?'Остановлено':c==='not_granted'?'Вы не разрешили приложению отправлять фото в Claude':c==='rate_limited'?'Слишком много запросов, подождите минуту':c==='image_rejected'?'Это изображение не подошло, попробуйте другое фото':'Не удалось распознать фото, попробуйте ещё раз'};
+  }
+  drawPh();
+}
+function phCnt(){const b=$('#phok');if(b){const n=ph.rows.filter(r=>r.on).length;b.textContent='Добавить ('+n+')';b.disabled=!n}}
+function phAdd(){
+  const dg=curG(),c=v=>String(v).replace(/[|\t\r\n]+/g,' ').trim();
+  const L=ph.rows.filter(r=>r.on&&c(r.en)).map(r=>[c(r.en),c(r.ru),c(dg||r.g),c(r.x)].join(' | '));
+  if(!L.length)return;
+  ph={st:'idle',rows:[],err:'',ctl:null};
+  addText(L.join('\n'));
+}
+function drawPh(){
+  const el=$('#phb');if(!el)return;
+  if(!SMP){el.innerHTML='<p class="note">Распознавание по фото работает только в версии по ссылке из Claude, где есть интернет. Добавьте фразы там и перенесите копию данных сюда.</p>';return}
+  if(ph.st==='busy'){el.innerHTML='<p class="msg">Распознаю фото, это может занять около минуты…</p><button class="btn" onclick="ph.ctl&&ph.ctl.abort()">Остановить</button>';return}
+  if(ph.st==='ready'){
+    el.innerHTML=`<p class="note">Распознано: ${ph.rows.length}. Проверьте, поправьте и снимите галочки с лишнего.${ph.err?' '+esc(ph.err)+'.':''}</p>`+ph.rows.map((r,i)=>`<div class="pr"><label class="chk"><input type="checkbox" ${r.on?'checked':''} onchange="ph.rows[${i}].on=this.checked;phCnt()"> <span class="mut">${esc(r.g||'без раздела')}</span></label><input class="in" value="${esc(r.en)}" oninput="ph.rows[${i}].en=this.value" aria-label="Фраза"><input class="in" value="${esc(r.ru)}" oninput="ph.rows[${i}].ru=this.value" aria-label="Перевод"><input class="in" value="${esc(r.x)}" oninput="ph.rows[${i}].x=this.value" placeholder="Пример (по желанию)" aria-label="Пример"></div>`).join('')+`<div class="row"><button class="btn" onclick="ph={st:'idle',rows:[]};drawPh()">Отмена</button><button class="btn p" id="phok" onclick="phAdd()"></button></div>`;
+    phCnt();return;
+  }
+  el.innerHTML=(ph.err?`<p class="msg">${esc(ph.err)}</p>`:'')+`<p class="note">Сфотографируйте страницу или выберите снимок: приложение распознает фразы, переводы и примеры, а вы проверите их перед добавлением. Если заполнено поле «Раздел», оно главнее, иначе раздел берётся из заголовка страницы.</p><input type="file" accept="image/*" multiple onchange="photo(this)">`;
+}
+
+/* Блоки заданий B1–B8: в предложении ответ стоит в [квадратных скобках], на экране на его месте пропуск */
+const BLK={
+  b13:{t:'B1–B3',d:'Вставьте один предлог',h:'один предлог'},
+  b46:{t:'B4–B6',d:'Вставьте одно слово: артикль, вспомогательный глагол, вопросительное слово, сравнение',h:'одно слово (служебное слово или форма: артикль, вспомогательный глагол, вопросительное слово, союз, сравнение и т.п.)'},
+  b78:{t:'B7–B8',d:'Одно слово подходит сразу к двум предложениям',h:'одно слово, которое подходит сразу к двум предложениям'}};
+const SAMPLES={
+  b13:['She felt nervous [at] first, but soon she relaxed.','We are very grateful [for] your help.','He has been waiting [for] the bus for twenty minutes.','I am not good [at] drawing, but I am interested [in] painting.'],
+  b46:['This film is more interesting [than] the book.','How [long] have you lived in this city?','[Whose] bag is this? – It is mine.','Neither of my brothers [is/was] at home.'],
+  b78:['Please [keep] quiet. || You can [keep] this book for a week.','I need to [catch] the early train. || Be careful, or you will [catch] a cold.','The [light] in the room was too bright. || This suitcase is very [light].']};
+let TR=null,tmsg='',TB='b13',tph={st:'idle',rows:[],err:'',ctl:null,b:'b13'};
+const sent=(t,f)=>t.split(gapRe).map((p,i)=>i%2?f(p,(i-1)/2):esc(p)).join('');
+const tOk=t=>t.length<=300&&!/[\uFFFD\u0000-\u0008\u000E-\u001F{}<>]/.test(t)&&/\[[^\]]+\]/.test(t);
+function tParse(text,b){
+  const out=[];let bad=0;const wd=t=>(t.match(/\[([^\]]+)\]/)||[])[1]||'';
+  text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const ss=l.split(/\s*\|\|\s*/).map(x=>x.trim()).filter(Boolean),need=b==='b78'?2:1;
+    if(ss.length!==need||!ss.every(tOk)||(need===2&&nz(wd(ss[0]))!==nz(wd(ss[1]))))bad++;else out.push(ss);
+  });
+  return{out,bad};
+}
+function tAddText(text,b){
+  if(!ready){tmsg='Идёт загрузка данных, попробуйте через секунду';render();return 0}
+  const {out,bad}=tParse(text,b),have=new Set(S.tasks.map(x=>x.b+'|'+nz(x.s[0])));let n=0,dup=0;
+  out.forEach(ss=>{if(tPush(b,ss,have))n++;else dup++});
+  const p=[];if(n)p.push('добавлено: '+n);if(dup)p.push('уже были: '+dup);if(bad)p.push('пропущено строк без ответа в [скобках] или с разными словами в двух предложениях: '+bad);
+  tmsg=p.length?p.join(', '):'Не нашёл заданий';tmsg=tmsg[0].toUpperCase()+tmsg.slice(1);
+  save();render();return n;
+}
+function tPush(b,ss,have,meta){
+  const k=b+'|'+nz(ss[0]);if(have.has(k))return 0;have.add(k);
+  S.tasks.push(Object.assign({id:Math.random().toString(36).slice(2,9),b,s:ss,t:0,n:0},meta||{}));return 1;
+}
+function tAdd(){tAddText($('#tt').value,TB)}
+function tSamples(){let n=0;for(const b in SAMPLES)n+=tAddText(SAMPLES[b].join('\n'),b);tmsg='Добавлено примеров: '+n;render()}
+function tDel(id){S.tasks=S.tasks.filter(x=>x.id!==id);save();render()}
+function tStats(b){let r=0,w=0,n=0;S.tasks.forEach(x=>{if(x.b===b){n++;r+=x.t||0;w+=x.n||0}});return{n,p:r+w?Math.round(100*r/(r+w)):null,r,w}}
+function vTasks(){
+  if(TR)return tSession();
+  const cards=Object.keys(BLK).map(b=>{
+    const s=tStats(b),L=S.tasks.filter(x=>x.b===b);
+    return `<div class="blk"><h2>${BLK[b].t}</h2><p class="note" style="margin:0 0 8px">${BLK[b].d}</p>
+    <p style="margin:0 0 10px">Заданий: <b>${s.n}</b>${s.p!==null?`, верных ответов: <b>${s.p}%</b> (${s.r} из ${s.r+s.w})`:''}</p>
+    <button class="btn p" style="width:100%" onclick="tStart('${b}')" ${s.n?'':'disabled'}>Тренировать</button>
+    ${s.n?`<details style="margin-top:10px"><summary>Все задания (${s.n})</summary><ul>${L.slice(-50).reverse().map(x=>`<li><span>${x.s.map(esc).join('<br>')}<br><span class="mut">${x.a?'авто, ':''}верно ${x.t||0}, ошибок ${x.n||0}</span></span><button aria-label="Удалить" onclick="tDel('${x.id}')">×</button></li>`).join('')}</ul>${s.n>50?'<p class="note">Показаны последние 50</p>':''}</details>`:''}</div>`;
+  }).join('');
+  const opts=Object.keys(BLK).map(b=>`<option value="${b}" ${b===TB?'selected':''}>${BLK[b].t}</option>`).join('');
+  const dn=S.autoDay===key(today());
+  const au='<div class="blk"><h2>Задания каждый день</h2><p class="note">Автоматическое составление заданий работает только в версии по ссылке из Claude. Здесь доступны ваши задания и тренировки.</p></div>';
+  return `${au}${cards}<form class="blk" onsubmit="tAdd();return false"><h2>Добавить задания</h2>
+  <select id="tb" onchange="TB=this.value" aria-label="Блок">${opts}</select>
+  <textarea id="tt" style="margin-top:8px" placeholder="She felt nervous [at] first.&#10;Для B7–B8 два предложения через ||:&#10;Please [keep] quiet. || You can [keep] this book."></textarea>
+  <button class="btn p" type="submit" style="width:100%">Добавить</button><p class="msg">${esc(tmsg)}</p>
+  <p class="note">Одно задание в строке, правильный ответ в [квадратных скобках], на карточке он станет пропуском. Если допустимы два слова, пишите через косую черту: [is/was]. Для B7–B8 в обоих предложениях в скобках одно и то же слово.</p>
+  <button type="button" class="btn" style="width:100%" onclick="tSamples()">Добавить примеры</button></form>
+  <div class="blk"><h2>Добавить по фото</h2><div id="tph"></div></div>`;
+}
+function tStart(b){
+  const L=S.tasks.filter(x=>x.b===b);if(!L.length)return;
+  const dk=key(today()),pr=x=>(x.n||0)-0.5*(x.t||0)+(x.a===dk?1:0)+Math.random()*1.5;
+  const ids=L.map(x=>[pr(x),x.id]).sort((a,c)=>c[0]-a[0]).slice(0,10).map(a=>[a[1],0]);
+  TR={b,list:ids,n0:ids.length,i:0,ok:0,bad:[],a:null};render();
+}
+function tExit(){TR=null;render()}
+function tNext(){TR.i++;TR.a=null;render()}
+function tCheck(give){
+  const [id,r]=TR.list[TR.i],x=S.tasks.find(t=>t.id===id);if(!x)return;
+  const sol=[...x.s[0].matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);
+  const u=[...document.querySelectorAll('.gp')].map(e=>e.value.trim());
+  const v=sol.map((w,k)=>!give&&w.split('/').some(o=>nz(o)===nz(u[k]||''))),ok=v.every(Boolean);
+  TR.a={u,v,ok,sol,r};
+  if(r===0){if(ok){x.t=(x.t||0)+1;TR.ok++}else{x.n=(x.n||0)+1;TR.bad.push(id);TR.list.push([id,1])}save()}
+  else if(!ok&&r<2)TR.list.push([id,r+1]);
+  render();
+}
+function tHtml(x,a){
+  const enter=`onkeydown="if(event.key==='Enter'){event.preventDefault();tCheck(0)}"`;
+  let o='';
+  if(x.b==='b78'){
+    o+=x.s.map((t,k)=>`<div class="gs">${k+1}. ${sent(t,()=>'<span class="gb">&nbsp;</span>')}</div>`).join('');
+    o+=a?`<div class="gs"><span class="${a.ok?'gok':'gbad'}">${esc(a.u[0]||'…')}</span></div>`:`<div class="gs"><input class="gp" size="12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Слово для обоих предложений" ${enter}></div>`;
+  }else{
+    o+=`<div class="gs">${sent(x.s[0],(w,g)=>a?`<span class="${a.v[g]?'gok':'gbad'}">${esc(a.u[g]||'…')}</span>`:`<input class="gp" size="${Math.max(3,w.length+1)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Пропуск ${g+1}" ${enter}>`)}</div>`;
+  }
+  if(a)o+=`<div class="ru" style="font-size:16px">${a.ok?(a.r?'Верно, теперь запомнится':'Верно'):'Правильный ответ: '+a.sol.map(esc).join(', ')+(a.r?'':'. Задание повторится в конце серии.')}</div><div class="ex">${x.s.map(t=>esc(t.replace(gapRe,'$1'))).join('<br>')}</div>`;
+  return o;
+}
+function tSession(){
+  const total=TR.list.length;
+  if(TR.i>=total){
+    const bad=TR.bad.map(id=>S.tasks.find(x=>x.id===id)).filter(Boolean);
+    return `<div class="fc s0" style="cursor:default"><div class="ch"><b class="pn">${BLK[TR.b].t}: серия закончена</b><span>Заданий в серии: ${TR.n0}</span></div><div class="mid"><div class="en">Верно с первой попытки: ${TR.ok} из ${TR.n0}</div>${bad.length?`<div class="ex">${bad.map(x=>x.s.map(t=>esc(t.replace(gapRe,'$1'))).join('<br>')).join('<br><br>')}</div>`:''}</div></div>
+    <div class="row"><button class="btn" onclick="tExit()">К блокам</button><button class="btn p" onclick="tStart('${TR.b}')">Ещё серия</button></div>`;
+  }
+  const [id,r]=TR.list[TR.i],x=S.tasks.find(t=>t.id===id);
+  if(!x){TR.i++;return tSession()}
+  let seg='';TR.list.forEach((_,i)=>{seg+=`<i class="${i===TR.i?'cur':i<TR.i?'on':''}"></i>`});
+  const a=TR.a,cnt=TR.list.slice(0,TR.i+1).filter(q=>!q[1]).length;
+  return `<div class="seg">${seg}</div><div class="fc s3" style="cursor:default"><div class="ch"><b class="pn">${BLK[x.b].t}</b><span>${r?'Повтор':`Задание ${cnt} из ${TR.n0}`}: ${BLK[x.b].d}</span></div><div class="mid">${tHtml(x,a)}</div><span class="h">${a?'Нажмите «Дальше»':'Впишите ответ и нажмите «Проверить»'}</span></div>
+  <div class="row"><button class="btn" style="flex:.7" onclick="tExit()">К блокам</button>${a?`<button class="btn p" onclick="tNext()">Дальше</button>`:`<button class="btn" onclick="tCheck(1)">Не знаю</button><button class="btn p" onclick="tCheck(0)">Проверить</button>`}</div>`;
+}
+/* Автоматические задания: раз в день Claude составляет задания из ваших фраз */
+let autoBusy=false,autoMsg='';
+const PREP=/\b(at|in|on|for|from|with|under|by|to|of|about|over|into|between|through|without|against|during|after|before)\b/i;
+const VERB=/\b(make|take|get|do|have|give|keep|put|set|run|turn|look|come|go|bring|hold|call|break|draw|catch|play|pay|cut|fall|stand|pass|check|carry|find|pick|work|show|see|say|tell|let|lay|lie|bear|face|lose|miss|meet)\b/i;
+function pickPhrases(re,n){
+  const cnt={};S.tasks.forEach(t=>{if(t.p)cnt[nz(t.p)]=(cnt[nz(t.p)]||0)+1});
+  return S.items.filter(i=>re.test(i.en)).map(i=>[(cnt[nz(i.en)]||0)-(i.w?1:0)+Math.random()*1.5,i.en]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+}
+const AUTOPROMPT=(a,b,c)=>`Составь новые задания по английскому языку для подготовки к ЦТ, три блока. Правильный ответ каждого пропуска ставь в [квадратных скобках]. У каждого задания должен быть один однозначный правильный ответ (другие варианты не должны подходить), предложения естественные, средней сложности, без повторов.
+Блок "b13": по одному заданию на каждую из этих фраз, в предложении один пропуск, это предлог из фразы: ${JSON.stringify(a)}. Для фразы с несколькими предлогами выбери один главный.
+Блок "b46": ${b.length} заданий, в предложении один пропуск: артикль, вспомогательный глагол, вопросительное слово, союз, слово сравнения, местоимение и т.п. Лексику можно брать из этих фраз: ${JSON.stringify(b)}.
+Блок "b78": по одному заданию на каждую из этих фраз: ${JSON.stringify(c)}. Нужно одно слово, которое подходит сразу к двум разным предложениям, в обоих предложениях то же слово в той же форме, в обоих оно в скобках. Значения слова в предложениях разные.
+Верни ТОЛЬКО JSON вида {"b13":[{"p":"фраза","s":["предложение"]}],"b46":[{"s":["предложение"]}],"b78":[{"p":"фраза","s":["предложение 1","предложение 2"]}]}.`;
+async function autoTasks(force){
+  const dk=key(today());
+  if(autoBusy||!SMP||!ready)return;
+  if(!force&&(S.auto===0||S.autoDay===dk))return;
+  if(!S.items.length){autoMsg='Сначала добавьте фразы в список';if(tab==='k')render();return}
+  autoBusy=true;autoMsg='Составляю задания на сегодня…';if(tab==='k')render();
+  try{
+    const data=await SMP.json(AUTOPROMPT(pickPhrases(PREP,6),pickPhrases(/./,4),pickPhrases(VERB,3)),{modelTier:'default',cache:false});
+    const have=new Set(S.tasks.map(x=>x.b+'|'+nz(x.s[0])));let n=0;
+    ['b13','b46','b78'].forEach(b=>{
+      (Array.isArray(data&&data[b])?data[b]:[]).forEach(r=>{
+        const l=(Array.isArray(r&&r.s)?r.s:[]).map(v=>String(v).trim()).filter(Boolean).join(' || ');
+        const {out}=tParse(l,b);
+        if(out.length&&tPush(b,out[0],have,{a:dk,p:String((r&&r.p)||'').slice(0,80)}))n++;
+      });
+    });
+    if(n){S.autoDay=dk;save();autoMsg='Добавлено заданий на сегодня: '+n}else autoMsg='Claude не вернул подходящих заданий, попробуйте ещё раз';
+  }catch(e){
+    const c=e&&e.code;
+    if(c==='not_granted'){S.auto=0;save();autoMsg='Вы не разрешили приложению обращаться к Claude, автоматические задания выключены'}
+    else autoMsg=c==='rate_limited'?'Слишком много запросов, повторю позже':'Не удалось составить задания, повторю при следующем открытии';
+  }
+  autoBusy=false;if(tab==='k')render();
+}
+
+/* Задания по фото: Claude подставляет ответы в скобки, вы проверяете их перед добавлением */
+const TPROMPT=b=>`Это фото заданий по английскому языку для подготовки к ЦТ. Нужны задания, где в каждом предложении надо вставить ${BLK[b].h}. Найди на фото каждое такое задание. Пропуск (…, ___) замени правильным ответом в квадратных скобках, например "He is afraid [of] dogs." Если вариантов ответа на фото нет, определи правильный сам. В заданиях «одно слово на два предложения» верни оба предложения, и в обоих скобках должно стоять одно и то же слово. Верни ТОЛЬКО JSON-массив объектов вида {"s":["предложение 1","предложение 2"]}; для заданий с одним предложением в массиве одно предложение. Текст оставляй на английском, ничего не выдумывай, нечитаемое пропускай.`;
+async function tPhoto(inp){
+  const files=[...inp.files];inp.value='';if(!files.length||!SMP)return;
+  const b=TB,mx=(LIM.images&&LIM.images.maxCount)||3;
+  tph={st:'busy',rows:[],err:'',ctl:new AbortController(),b};drawTph();
+  try{
+    const imgs=[];for(const f of files.slice(0,mx))imgs.push(await shrink(f));
+    const data=await SMP.json(TPROMPT(b),{images:imgs,modelTier:'default',cache:false,signal:tph.ctl.signal});
+    const arr=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+    const rows=arr.map(r=>({t:(Array.isArray(r&&r.s)?r.s:[]).map(v=>String(v).trim()).filter(Boolean).join(' || '),on:true})).filter(r=>r.t);
+    tph=rows.length?{st:'ready',rows,err:'',b}:{st:'err',rows:[],err:'Не нашёл на фото заданий этого блока. Попробуйте снять ближе и при хорошем свете.',b};
+  }catch(e){
+    const c=e&&e.code;
+    tph={st:'err',rows:[],b,err:c==='cancelled'?'Остановлено':c==='not_granted'?'Вы не разрешили приложению отправлять фото в Claude':c==='rate_limited'?'Слишком много запросов, подождите минуту':'Не удалось распознать фото, попробуйте ещё раз'};
+  }
+  drawTph();
+}
+function tPhCnt(){const e=$('#tphok');if(e){const n=tph.rows.filter(r=>r.on).length;e.textContent='Добавить ('+n+')';e.disabled=!n}}
+function tPhAdd(){
+  const L=tph.rows.filter(r=>r.on&&r.t.trim()).map(r=>r.t.replace(/[\r\n]+/g,' ')),b=tph.b;
+  tph={st:'idle',rows:[],err:'',b};tAddText(L.join('\n'),b);
+}
+function drawTph(){
+  const el=$('#tph');if(!el)return;
+  if(!SMP){el.innerHTML='<p class="note">Распознавание по фото работает только в версии по ссылке из Claude, где есть интернет. Добавьте фразы там и перенесите копию данных сюда.</p>';return}
+  if(tph.st==='busy'){el.innerHTML='<p class="msg">Распознаю задания, это может занять около минуты…</p><button class="btn" onclick="tph.ctl&&tph.ctl.abort()">Остановить</button>';return}
+  if(tph.st==='ready'){
+    el.innerHTML=`<p class="note">Блок ${BLK[tph.b].t}. Распознано: ${tph.rows.length}. Обязательно проверьте ответы в скобках: их подставил Claude, он может ошибаться.</p>`+tph.rows.map((r,i)=>`<div class="pr"><label class="chk"><input type="checkbox" ${r.on?'checked':''} onchange="tph.rows[${i}].on=this.checked;tPhCnt()"> <span class="mut">Задание ${i+1}</span></label><textarea style="min-height:70px" oninput="tph.rows[${i}].t=this.value" aria-label="Задание ${i+1}">${esc(r.t)}</textarea></div>`).join('')+`<div class="row"><button class="btn" onclick="tph={st:'idle',rows:[],err:'',b:TB};drawTph()">Отмена</button><button class="btn p" id="tphok" onclick="tPhAdd()"></button></div>`;
+    tPhCnt();return;
+  }
+  el.innerHTML=(tph.err?`<p class="msg">${esc(tph.err)}</p>`:'')+`<p class="note">Выберите блок выше и сфотографируйте страницу с заданиями: приложение распознает их и подставит ответы, а вы проверите.</p><input type="file" accept="image/*" multiple onchange="tPhoto(this)">`;
+}
+
+/* Входящие: фразы, которые Claude прислал в ваше хранилище из чата. Приложение подхватывает их само, добавляет в список и очищает входящие */
+let inMsg='',inBusy=false;
+async function checkInbox(){
+  if(!db||!ready||inBusy)return;
+  inBusy=true;
+  try{
+    const r=await db.doc(base+'/inbox').get();
+    if(!r.exists)return;
+    const arr=(JSON.parse(JSON.stringify(r.data())).items)||[];
+    const have=new Set(S.items.map(i=>norm(i.en))),ids=[];let skip=0,upd=0;
+    arr.forEach(o=>{
+      const en=String((o&&o.en)||'').trim().slice(0,160),ru=String((o&&o.ru)||'').trim().slice(0,300);
+      if(!ok({en,ru})){skip++;return}
+      if(have.has(norm(en))){
+        const ex=S.items.find(i=>norm(i.en)===norm(en)&&(!o.g||gname(i)===String(o.g).trim()));
+        if(ex&&o.x&&!ex.x){ex.x=String(o.x).trim().slice(0,300);upd++}else skip++;
+        return;
+      }
+      have.add(norm(en));
+      const it={id:Math.random().toString(36).slice(2,8)+ids.length.toString(36),en,ru};
+      if(o.g)it.g=String(o.g).trim().slice(0,60);
+      if(o.x)it.x=String(o.x).trim().slice(0,300);
+      S.items.push(it);ids.push(it.id);
+    });
+    if(ids.length)S.queue=shuffle(S.queue.concat(ids));
+    await db.doc(base+'/inbox').delete();
+    inMsg=(ids.length||upd)?`Из присланного: добавлено ${ids.length}`+(upd?`, дополнено примерами ${upd}`:'')+(skip?`, пропущено ${skip}`:''):(skip?`Присланное уже было в списке: ${skip}`:'');
+    if(ids.length||upd){save();const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){$('#st').innerHTML=stats();paint()}else render()}else paint();
+  }catch(e){}finally{inBusy=false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkInbox();autoTasks(false)}});
+setInterval(()=>{if(!document.hidden)checkInbox()},30000);
+
+render();
+initSync();initPhoto();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
